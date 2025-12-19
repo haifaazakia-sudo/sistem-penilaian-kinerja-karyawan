@@ -1,0 +1,45 @@
+<% include ../partials/header %>
+
+<h1>Data Kinerja Karyawan</h1>
+<p><a href="/pessoas/create">Tambah Karyawan</a></p>
+
+    <table class="table table-striped table-hover table-bordered table-responsive">
+        <tr>
+            <th>Nama</th>
+            <th>Kewarganegaraan</th>
+            <th>Jabatan</th>
+            <th>Kehadiran</th>
+    <th>Produktivitas</th>
+    <th>Skor</th>
+    <th>Kategori Kinerja</th>
+    <th>Aksi</th>
+        </tr>
+        <%pessoas.forEach(pessoa => {%>
+            <tr>
+                <td><%= pessoa.nama %></td>
+                <td><%= pessoa.kewarganegaraan %></td>
+                <td><%= pessoa.jabatan %></td>
+                 <td><%= pessoa.kehadiran %></td>
+    <td><%= pessoa.produktivitas %></td>
+    <td><%= pessoa.skor %></td>
+    <td>
+  <% if (pessoa.kategori === 'Baik') { %>
+    <span class="label label-success" style="border-radius:10px; padding:6px 10px">Baik</span>
+  <% } else if (pessoa.kategori === 'Cukup') { %>
+    <span class="label label-warning text-dark" style="border-radius:10px; padding:6px 10px">Cukup</span>
+  <% } else { %>
+    <span class="label label-danger" style="border-radius:10px; padding:6px 10px">Perlu Evaluasi</span>
+  <% } %>
+</td>
+
+                <td>
+                    <div class="btn-group" role="group" aria-label="Basic example">
+                        <a href="/pessoas/edit/<%=pessoa.id%>" type="button" class="btn btn-default">Edit</a>
+                        <a href="/pessoas/delete/<%=pessoa.id%>" type="button" class="btn btn-default">Hapus</a>
+                    </div>
+                </td>
+            </tr>
+        <%})%>
+    </table>
+
+<% include ../partials/footer %>

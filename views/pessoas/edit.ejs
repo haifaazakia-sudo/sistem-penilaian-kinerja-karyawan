@@ -1,0 +1,28 @@
+<% include ../partials/header %>
+
+<h1>Edit Data Karyawan</h1>
+<p><a href="/pessoas">Kembali ke Daftar Karyawan</a></p>
+
+<form method="post">
+    <div class="form-group">
+        <label>Nama</label>
+        <input type="text" class="form-control" name="Nama"
+               value="<%= pessoa.nome %>">
+    </div>
+
+    <div class="form-group">
+        <label>Kewarganegaraan</label>
+        <input type="text" class="form-control" name="Kewarganegaraan"
+               value="<%= pessoa.nacionalidade %>">
+    </div>
+
+    <div class="form-group">
+        <label>Jabatan</label>
+        <input type="text" class="form-control" name="Jabatan"
+               value="<%= pessoa.cargo %>">
+    </div>
+
+    <button class="btn btn-info">Simpan</button>
+</form>
+
+<% include ../partials/footer %>

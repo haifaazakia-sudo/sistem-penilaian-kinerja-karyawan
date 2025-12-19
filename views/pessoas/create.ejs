@@ -1,0 +1,34 @@
+<% include ../partials/header %>
+
+<h1>Form Input Data Karyawan</h1>
+<p><a href="/pessoas">Kembali ke Daftar Karyawan</a></p>
+
+<form method="post">
+    <div class="form-group">
+        <label for="nama">Nama</label>
+        <input type="text" class="form-control" id="nama" name="nama" placeholder="Masukkan Nama Karyawan">
+    </div>
+
+    <div class="form-group">
+        <label for="kewarganegaraan">Kewarganegaraan</label>
+        <input type="text" class="form-control" id="kewarganegaraan" name="kewarganegaraan" placeholder="Masukkan Kewarganegaraan Karyawan">
+    </div>
+
+    <div class="form-group">
+        <label for="jabatan">Jabatan</label>
+        <input type="text" class="form-control" id="jabatan" name="jabatan" placeholder="Masukkan Jabatan Karyawan">
+    </div>
+<div class="form-group">
+    <label for="kehadiran">Kehadiran (%)</label>
+    <input type="number" class="form-control" id="kehadiran" name="kehadiran" min="0" max="100" required>
+</div>
+
+<div class="form-group">
+    <label for="produktivitas">Produktivitas (%)</label>
+    <input type="number" class="form-control" id="produktivitas" name="produktivitas" min="0" max="100" required>
+</div>
+
+    <button class="btn btn-info">Simpan</button>
+</form>
+
+<% include ../partials/footer %>
